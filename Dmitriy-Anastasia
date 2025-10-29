@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дмитрий и Анастасия - Свадебное приглашение</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #fff9f5;
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        
+        .section {
+            padding: 2rem 1rem;
+            position: relative;
+            text-align: center;
+        }
+        
+        .header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://sun9-40.userapi.com/s/v1/ig2/dLq3bDU1p2_NUuKggklW32aPkc7ccWbkEazdzsNBIFJK8GoFZ19ZBjf-JtoYFP1AU5iwO8-L9nC52EQjgMHSL-eW.jpg?quality=95&as=32x48,48x72,72x108,108x162,160x240,240x360,360x540,480x720,540x810,640x960,720x1080,1080x1620,1280x1920,1440x2160,1707x2560&from=bu&cs=1707x0');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        .header-overlay {
+            background-color: rgba(0, 0, 0, 0.3);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: #9b7d62;
+        }
+        
+        h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #7a6653;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+        
+        .countdown {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.countdown-item {
+    margin: 0 0.5rem 1rem;
+    background-color: rgba(255, 255, 255, 0.5); /* Изменено на полупрозрачный белый */
+    color: #9b7d62;
+    padding: 0.8rem;
+    border-radius: 5px;
+    min-width: 80px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(3px); /* Добавлен эффект размытия для лучшего вида */
+}
+
+.countdown-item span {
+    font-size: 1.8rem;
+    font-weight: bold;
+    display: block;
+    color: #7a6653; /* Немного темнее цвет для цифр для лучшего контраста */
+}
+
+.countdown-item p {
+    font-size: 0.8rem;
+    margin-bottom: 0;
+    color: #7a6653;
+}        
+        .divider-image {
+            width: 100%;
+            height: 40vh;
+            object-fit: cover;
+            width: 100%;
+            height: 40vh;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .invite-text {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .person-card {
+            max-width: 300px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+        
+        .person-card img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .person-card h3 {
+            margin-top: 1rem;
+        }
+        
+        .couple {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .schedule {
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+        
+        .schedule-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .schedule-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #f9ede3;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .schedule-icon i {
+            font-size: 1.5rem;
+            color: #9b7d62;
+        }
+        
+        .schedule-info {
+            flex-grow: 1;
+        }
+        
+        .schedule-time {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: #9b7d62;
+        }
+        
+        .venue {
+            margin: 3rem 0;
+        }
+        
+        .venue-image {
+            width: 100%;
+            max-width: 800px;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .penalties {
+            max-width: 800px;
+            margin: 3rem auto;
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .penalties-list {
+            list-style-type: none;
+            margin-top: 1.5rem;
+        }
+        
+        .penalties-list li {
+            padding: 0.8rem;
+            margin-bottom: 0.8rem;
+            background-color: #f9ede3;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .penalty-amount {
+            font-weight: 600;
+            color: #9b7d62;
+        }
+        
+        .questionnaire {
+            max-width: 600px;
+            margin: 3rem auto;
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        form {
+            text-align: left;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-options {
+            margin-top: 0.5rem;
+        }
+        
+        .form-options label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: normal;
+        }
+        
+        input[type="text"],
+        input[type="radio"], 
+        input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: vertical;
+            min-height: 100px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .btn-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        
+        button {
+            background-color: #9b7d62;
+            color: white;
+            border: none;
+            padding: 0.8rem 1rem;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        button i {
+            margin-right: 0.5rem;
+        }
+        
+        button:hover {
+            background-color: #7a6653;
+        }
+        
+        .whatsapp {
+            background-color: #25D366;
+        }
+        
+        .whatsapp:hover {
+            background-color: #128C7E;
+        }
+        
+        .telegram {
+            background-color: #0088cc;
+        }
+        
+        .telegram:hover {
+            background-color: #0077b5;
+        }
+        
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 3rem 0;
+        }
+        
+        .gallery-item {
+            width: calc(50% - 1rem);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item img:hover {
+            transform: scale(1.03);
+        }
+        
+        .footer {
+            background-color: #7a6653;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        @media (min-width: 768px) {
+            .section {
+                padding: 4rem 2rem;
+            }
+            
+            h1 {
+                font-size: 5rem;
+            }
+            
+            h2 {
+                font-size: 2.8rem;
+            }
+            
+            .countdown-item {
+                min-width: 100px;
+            }
+            
+            .gallery-item {
+                               width: calc(33.333% - 1rem);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .gallery-item {
+                width: calc(25% - 1rem);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <section class="header">
+            <div class="header-overlay"></div>
+            <div class="header-content">
+                <h1>Дмитрий & Анастасия</h1>
+                <div class="date">26.06.2026 г., 13:00</div>
+                <p>ЗАГС Новоусманского района</p>
+                
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <span id="days">000</span>
+                        <p>дней</p>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="hours">00</span>
+                        <p>часов</p>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="minutes">00</span>
+                        <p>минут</p>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="seconds">00</span>
+                        <p>секунд</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Divider Image -->
+        <img src="https://sun9-80.userapi.com/s/v1/ig2/t0EgmY21YMPMnR1MZFtGJuT6Vv6uCt1uiOS_ltwZ9QdnMOmuokfcoG_lVWvmWuRYqS4ptZXEqoTiBn5Gziv82Kbw.jpg?quality=95&as=32x48,48x72,72x108,108x162,160x240,240x360,360x540,480x720,540x810,640x960,720x1080,1080x1620,1280x1920,1440x2160,1707x2560&from=bu&cs=1707x0" alt="Разделитель" class="divider-image">
+        
+        <!-- Invitation Text -->
+        <section class="section">
+            <div class="invite-text">
+                <h2>Дорогие родные!</h2>
+                <p>С огромной радостью и трепетом приглашаем вас разделить с нами один из самых важных дней в нашей жизни – день нашей свадьбы!</p>
+                <p>Ваше присутствие станет для нас бесценным подарком и сделает этот день еще более особенным. Мы будем счастливы видеть вас рядом в момент начала нашей семейной истории.</p>
+                <p>С любовью, Дмитрий и Анастасия</p>
+            </div>
+        </section>
+        
+        <!-- Couple Section -->
+        <section class="section">
+            <h2>Молодожёны</h2>
+            <div class="couple">
+                <div class="person-card">
+                                        <img src="https://sun9-49.userapi.com/s/v1/ig2/j4zhZFcPgD0aOVbdXt1BisUxj25ciZLSlDdbrTzB9gaVWjAHRkgj3s2CsLi6qBkX55UmbIufJWxYGfzpTzkKzB_6.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1920x2560&from=bu&cs=1920x0" alt="Жених">
+                    <h3>Муж</h3>
+                </div>
+                <div class="person-card">
+                    <img src="https://sun9-69.userapi.com/s/v1/ig2/WPZXJ14ZFJaOEc8UfpCZaUHKwknZZd3pL-wueGVtyekqQUfRDbIl5Xs7irqTKVoCYHwWWI16o4t2gcQPVwD7JDdD.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1200x1600&from=bu&cs=1200x0" alt="Невеста">
+                    <h3>Жена</h3>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Schedule Section -->
+        <section class="section">
+            <h2>Программа дня</h2>
+            <div class="schedule">
+                <div class="schedule-item">
+                    <div class="schedule-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="schedule-info">
+                        <div class="schedule-time">12:30</div>
+                        <h3>Сбор гостей</h3>
+                        <p>Ждем вас в ЗАГС Новоусманского района</p>
+                    </div>
+                </div>
+                
+                <div class="schedule-item">
+                    <div class="schedule-icon">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <div class="schedule-info">
+                        <div class="schedule-time">13:00</div>
+                        <h3>Начало церемонии</h3>
+                        <p>Торжественная регистрация брака</p>
+                    </div>
+                </div>
+                
+                <div class="schedule-item">
+                    <div class="schedule-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="schedule-info">
+                        <div class="schedule-time">15:00</div>
+                        <h3>Фотосессия</h3>
+                        <p>Запечатлим счастливые моменты нашего дня</p>
+                    </div>
+                </div>
+                
+                <div class="schedule-item">
+                    <div class="schedule-icon">
+                        <i class="fas fa-glass-cheers"></i>
+                    </div>
+                    <div class="schedule-info">
+                        <div class="schedule-time">18:00</div>
+                        <h3>Начало банкета</h3>
+                        <p>Празднование в ресторане «Лизет»</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Venue Section -->
+        <section class="section venue">
+            <h2>Место проведения банкета</h2>
+            <p>Ресторан «Лизет» (Спортивная наб., 4)</p>
+            <img src="https://sun9-82.userapi.com/s/v1/if2/rPSi9NeE8ytMfspZf40xqH47Eh6VurEnYfgVC2GYFTEl9J-M9ayCZffFSxO8UsOOUqGh9e-UkVP4bD7yiZmqOD4u.jpg?quality=95&as=32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x426,720x480,800x533&from=bu&cs=800x0" alt="Ресторан Лизет" class="venue-image">
+        </section>
+        
+        <!-- Penalties Section -->
+        <section class="section">
+            <h2>Штрафы за нарушение порядка</h2>
+            <div class="penalties">
+                <p>Чтобы сделать наш день еще более веселым, мы установили шуточные штрафы:</p>
+                <ul class="penalties-list">
+                    <li>
+                        <span>Кто крикнул "горько"</span>
+                        <span class="penalty-amount">1000 рублей</span>
+                    </li>
+                    <li>
+                        <span>Фотография с молодожёнами</span>
+                        <span class="penalty-amount">500 рублей</span>
+                    </li>
+                    <li>
+                        <span>Похищение невесты</span>
+                        <span class="penalty-amount">10000 рублей</span>
+                    </li>
+                    <li>
+                        <span>Опоздание на церемонию</span>
+                        <span class="penalty-amount">1500 рублей</span>
+                    </li>
+                    <li>
+                        <span>Слёзы счастья</span>
+                        <span class="penalty-amount">1000 рублей</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Gallery Section -->
+        <section class="section">
+            <h2>Наша галерея</h2>
+            <div class="gallery">
+                                <div class="gallery-item">
+                    <img src="https://sun9-6.userapi.com/s/v1/ig2/sPN20ASbMTy0NWjchBORUXvkR0yapx_1Z6YxHKugXFNxOvEZ2YljM11ooj74EOPUF_JnBEQ4x2HTC34leQ4TNNAi.jpg?quality=95&as=32x48,48x72,72x108,108x162,160x240,240x360,360x540,480x720,540x810,640x960,720x1080,1080x1620,1280x1920,1440x2160,1707x2560&from=bu&cs=1707x0" alt="Фото пары">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://sun9-81.userapi.com/s/v1/ig2/ADOfVYdHgjDGV-28BG1vZd13hkazipab2LgF6DLdFdXE0xGTB_epxFU7n1RRSjTmTE_5bBNC-LzUN1OQE3n8Jopj.jpg?quality=95&as=32x48,48x72,72x108,108x162,160x240,240x360,360x540,480x720,540x810,640x960,720x1080,1080x1620,1280x1920,1440x2160,1707x2560&from=bu&cs=1707x0" alt="Фото пары">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://sun9-63.userapi.com/s/v1/ig2/qDeGUqdIjIHFXt6Kz3-PSaHlS8db_F_lmQjBNhD57TKI-MOcEesC3SVsU0FoSvCWc2FoSGrVY6Gcxn3e4-gVnmHb.jpg?quality=95&as=32x48,48x72,72x108,108x162,160x240,240x360,360x540,480x720,540x810,640x960,720x1080,1080x1620,1280x1920,1440x2160,1707x2560&from=bu&cs=1707x0" alt="Фото пары">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://sun9-80.userapi.com/s/v1/ig2/BsbmdlLN7UN_K5K-UKNzlnyAQadVkqcnc3HNMOjxtzV88mDArV93zTrbA-vnp1hA62F6yXRT0C9JBuLhbyzHEOCl.jpg?quality=95&as=32x48,48x72,72x108,108x162,160x240,240x360,360x540,480x720,540x810,640x960,720x1080,1080x1620,1280x1920,1440x2160,1707x2560&from=bu&cs=1707x0" alt="Фото пары">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://sun9-51.userapi.com/s/v1/ig2/GHN7asDE3bw0pJQIH9GL7F5JBOLMVg4eA4KjYyPTnVh5AWBhjMFqsoevxw_D1gPe68hqkVxHc_trLNH1XCuaz1Sd.jpg?quality=95&as=32x48,48x72,72x108,108x162,160x240,240x360,360x540,480x720,540x810,640x960,720x1080,1080x1620,1280x1920,1440x2160,1707x2560&from=bu&cs=1707x0" alt="Фото пары">
+                </div>
+            </div>
+        </section>
+        
+        <!-- Questionnaire Section -->
+        <section class="section">
+            <h2>Подтверждение присутствия</h2>
+            <div class="questionnaire">
+                <p>Пожалуйста, заполните небольшую анкету, чтобы мы могли лучше подготовиться к вашему приезду:</p>
+                
+                <form id="rsvp-form">
+                    <div class="form-group">
+                        <label for="name">Ваше имя и фамилия:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Нужен ли вам трансфер?</label>
+                        <div class="form-options">
+                            <label>
+                                <input type="radio" name="transfer" value="Да, нужен"> Да, нужен
+                            </label>
+                            <label>
+                                <input type="radio" name="transfer" value="Нет, доберусь самостоятельно"> Нет, доберусь самостоятельно
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Будете ли вы с детьми?</label>
+                        <div class="form-options">
+                            <label>
+                                <input type="radio" name="children" value="Нет"> Нет
+                            </label>
+                            <label>
+                                <input type="radio" name="children" value="Да, с 1"> Да, с 1
+                            </label>
+                            <label>
+                                <input type="radio" name="children" value="Да, с 2"> Да, с 2
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Предпочтения по алкоголю:</label>
+                        <div class="form-options">
+                            <label>
+                                <input type="checkbox" name="alcohol" value="Красное вино"> Красное вино
+                            </label>
+                            <label>
+                                <input type="checkbox" name="alcohol" value="Белое вино"> Белое вино
+                            </label>
+                            <label>
+                                <input type="checkbox" name="alcohol" value="Шампанское"> Шампанское
+                            </label>
+                            <label>
+                                <input type="checkbox" name="alcohol" value="Водка"> Водка
+                            </label>
+                            <label>
+                                <input type="checkbox" name="alcohol" value="Виски"> Виски
+                            </label>
+                            <label>
+                                <input type="checkbox" name="alcohol" value="Мартини"> Мартини
+                                                        </label>
+                            <label>
+                                <input type="checkbox" name="alcohol" value="Безалкогольные напитки"> Безалкогольные напитки
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Предпочтения по напиткам:</label>
+                        <div class="form-options">
+                            <label>
+                                <input type="checkbox" name="drinks" value="Морс из брусники"> Морс из брусники
+                            </label>
+                            <label>
+                                <input type="checkbox" name="drinks" value="Морс из красной смородины"> Морс из красной смородины
+                            </label>
+                            <label>
+                                <input type="checkbox" name="drinks" value="Морс из крыжовника"> Морс из крыжовника
+                            </label>
+                            <label>
+                                <input type="checkbox" name="drinks" value="Морс из чёрной смородины"> Морс из чёрной смородины
+                            </label>
+                            <label>
+                                <input type="checkbox" name="drinks" value="Лимонад Лимон-мята"> Лимонад Лимон-мята
+                            </label>
+                            <label>
+                                <input type="checkbox" name="drinks" value="Спасибо, водички попью"> Спасибо, водички попью
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="food-restrictions">Что вы не едите или пищевые ограничения:</label>
+                        <textarea id="food-restrictions" name="food-restrictions"></textarea>
+                    </div>
+                    
+                    <div class="btn-container">
+                        <button type="button" id="telegram-btn" class="telegram">
+                            <i class="fab fa-telegram"></i> Отправить в Telegram
+                        </button>
+                        <button type="button" id="whatsapp-btn" class="whatsapp">
+                            <i class="fab fa-whatsapp"></i> Отправить в WhatsApp
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p>С нетерпением ждём встречи с вами!</p>
+            <p>Дмитрий и Анастасия</p>
+            <p>26.06.2026</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Countdown Timer
+        const weddingDate = new Date("June 26, 2026 13:00:00").getTime();
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById("days").innerText = String(days).padStart(3, '0');
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Form submission handlers
+        document.getElementById("telegram-btn").addEventListener("click", function() {
+            sendToMessenger("telegram");
+        });
+        
+        document.getElementById("whatsapp-btn").addEventListener("click", function() {
+            sendToMessenger("whatsapp");
+        });
+        
+        function sendToMessenger(platform) {
+            const name = document.getElementById("name").value;
+            if (!name) {
+                alert("Пожалуйста, укажите ваше имя");
+                return;
+            }
+            
+            const transfer = document.querySelector('input[name="transfer"]:checked')?.value || "не указано";
+            const children = document.querySelector('input[name="children"]:checked')?.value || "не указано";
+            
+            const alcoholPreferences = [];
+            document.querySelectorAll('input[name="alcohol"]:checked').forEach(checkbox => {
+                alcoholPreferences.push(checkbox.value);
+            });
+            
+            const drinkPreferences = [];
+            document.querySelectorAll('input[name="drinks"]:checked').forEach(checkbox => {
+                drinkPreferences.push(checkbox.value);
+            });
+            
+            const foodRestrictions = document.getElementById("food-restrictions").value || "не указано";
+            
+            // Формируем сообщение
+            const message = `Имя и фамилия: ${name}; Нуждаемость в трансфере: ${transfer}; Дети: ${children}; Предпочтения по алкоголю: ${alcoholPreferences.length > 0 ? alcoholPreferences.join(", ") : "не указано"}; Предпочтения по напиткам: ${drinkPreferences.length > 0 ? drinkPreferences.join(", ") : "не указано"}; Пищевые ограничения: ${foodRestrictions}`;
+            
+            // Открываем ссылку в соответствующий мессенджер
+            let url;
+            if (platform === "telegram") {
+                url = `https://t.me/+79805300701?text=${encodeURIComponent(message)}`;
+            } else if (platform === "whatsapp") {
+                url = `https://wa.me/77774539939?text=${encodeURIComponent(message)}`;
+            }
+            
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
